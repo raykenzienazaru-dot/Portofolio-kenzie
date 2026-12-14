@@ -906,6 +906,17 @@ svg {
   color: var(--color-smoky);
   margin-bottom: 13px;
 }
+.journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-top: 8px;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-olive);
+}
 .contact-section {
   padding-bottom: 58px;
 }

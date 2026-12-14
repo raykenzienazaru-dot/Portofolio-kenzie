@@ -64,6 +64,10 @@ try {
     await expect(page.locator(".rnd-throughline")).toContainText(
       "research and development",
     );
+    await expect(page.locator(".journey")).toContainText("17 research documents");
+    await expect(
+      page.getByRole("link", { name: "Browse the research archive" }),
+    ).toHaveAttribute("href", "#research");
     await expect(page.locator(".main-nav .nav-active-indicator")).toHaveCount(
       1,
     );

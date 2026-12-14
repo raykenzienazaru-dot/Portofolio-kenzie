@@ -1,4 +1,7 @@
+import { ArrowUpRight } from "lucide-react";
+import { documents } from "../data/research";
 import SectionHeading from "./SectionHeading";
+
 const journey = [
   {
     time: "2026",
@@ -13,6 +16,14 @@ const journey = [
     text: "Developing Green Vision Intelligent System, combining robotics and sensing with computer vision. First place in Robotics at GLITER JAK, DKI Jakarta.",
   },
   {
+    time: `${documents.length} research documents`,
+    title: "Papers, proposals & prototypes.",
+    role: "IoT · Robotics · AI · Inclusive UX",
+    text: "Across KTI papers, essays and team proposals: AGRAPATHA, FLORA, NAVI's Maestro Festival paper, RUWAT GAMBUT, INCLU-VOKASI, TenDu and OSCAR. The collection explores smart farming, environmental monitoring, accessible learning and small-business tools.",
+    href: "#research",
+    linkLabel: "Browse the research archive",
+  },
+  {
     time: "Collaborative work",
     title: "WARU",
     role: "Research & Development (R&D)",
@@ -25,6 +36,7 @@ const journey = [
     text: "Developing projects such as AIR.CEK, SOFIA, SIGETA and KasirKita, alongside websites for local businesses. Each project is another chance to connect research with practical development.",
   },
 ];
+
 export default function Experience() {
   return (
     <section id="experience" className="section experience-section">
@@ -43,6 +55,12 @@ export default function Experience() {
               <h3>{item.title}</h3>
               <p className="journey-role">{item.role}</p>
               <p>{item.text}</p>
+              {item.href && (
+                <a className="journey-link" href={item.href}>
+                  {item.linkLabel}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
             </li>
           ))}
         </ol>
