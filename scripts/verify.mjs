@@ -152,12 +152,12 @@ try {
     const archive = page.locator("#research");
     await expect(archive.locator(".research-card")).toHaveCount(6);
     await archive
-      .getByRole("button", { name: "Explore all 17 resources" })
+      .getByRole("button", { name: "Explore all 25 resources" })
       .click();
-    await expect(archive.locator(".research-card")).toHaveCount(17);
+    await expect(archive.locator(".research-card")).toHaveCount(25);
     const archiveCounts = {
-      KTI: 7,
-      Proposals: 2,
+      KTI: 11,
+      Proposals: 6,
       Datasets: 4,
       Models: 3,
       Firmware: 1,
@@ -211,6 +211,16 @@ try {
     );
     if (width === 1440) {
       const { documents } = await import("../src/data/research.js");
+      await archive
+        .getByRole("button", { name: "Explore all 25 resources" })
+        .click();
+      await expect(archive.locator(".paper-thumbnail img")).toHaveCount(17);
+      for (const image of await archive.locator(".paper-thumbnail img").all()) {
+        await image.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0))
+          .toBe(true);
+      }
       for (const document of documents) {
         const response = await page.request.get(`${url}${document.file}`);
         expect(response.status()).toBe(200);

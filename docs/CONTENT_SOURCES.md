@@ -67,6 +67,19 @@ Production copies in `public/documents/` preserve the supplied bytes. Cover thum
 
 Organic Farming SOFIA and Smart Office SOFIA are separately named papers. They are not presented as the same application. BALAP-SA is described as a presentation, not a peer-reviewed publication.
 
+The owner later added eight PDFs from `files/`; exact copies and rendered cover thumbnails are included in the public research archive. The documents show the following titles and team attributions. They are listed as papers or proposals, not as proof of competition results.
+
+| Document | Source | Pages | Year / attribution |
+| --- | --- | ---: | --- |
+| AGRAPATHA | `files/BRC2026_Makalah_SMA_PT. Mencari Just Friend.pdf` | 45 | 2026; team lead, PT. Mencari Just Friend |
+| FLORA | `files/` FLORA essay PDF | 25 | 2026; Raykenzie named as author |
+| Maestro Festival / NAVI | `files/NAVI_SMKN 1 JAKARTA_FP_MaestroFest2026.pdf` | 32 | 2026; contributing author, team NAVI |
+| OSCAR | `files/OSCAR-SMKN 1 JAKARTA.pdf` | 64 | 2025; contributing author, team OSCAR |
+| GRENVIS | `files/PAPER-SATORU-GRENVIS.pdf` | 11 | 2026; contributing author, team SATORU |
+| RUWAT GAMBUT | `files/` JOINTS UGM proposal | 8 | 2026; contributing author, team SATORUJOSJIS |
+| INCLU-VOKASI | `files/` INCEPTION proposal | 45 | 2026; contributing author, team JOSJIS |
+| TenDu | `files/` FSDMIA 2026 proposal | 56 | 2026; contributing author, team S1OVIA |
+
 ### Additional projects and research assets
 
 - [AI-dasboard](https://github.com/raykenzienazaru-dot/AI-dasboard): README identifies GRENVIS Smart Plant Monitoring System. Dashboard, MQTT, ESP32 and ESP-NOW firmware are present. README explicitly records simulated vision input and unfinished hardware/production integrations; the portfolio describes a prototype.

@@ -1,6 +1,6 @@
 # Raykenzie Portfolio 2026
 
-An editorial portfolio for Raykenzie Nazaru Fathurrahmansyah, built with React, Vite and Tailwind CSS. Includes fourteen R&D-driven GitHub projects, a clearly attributed WARU collaboration, an EduInsight AI / UNJ UI/UX spotlight, seventeen achievement and certificate entries, and seventeen research resources: nine original PDFs plus eight dataset, model and firmware links.
+An editorial portfolio for Raykenzie Nazaru Fathurrahmansyah, built with React, Vite and Tailwind CSS. Includes fourteen R&D-driven GitHub projects, a clearly attributed WARU collaboration, an EduInsight AI / UNJ UI/UX spotlight, seventeen achievement and certificate entries, and twenty-five research resources: seventeen original PDFs plus eight dataset, model and firmware links.
 
 ## Source of truth
 
@@ -41,7 +41,7 @@ src/
   research.css      Research archive, document viewer and refined interactions
 public/
   images/           Optimized portrait and real project screenshots
-  documents/        Nine original KTI, proposal and presentation PDFs
+  documents/        Seventeen original KTI, proposal and presentation PDFs
   favicon.svg       RZN favicon
   og-image.png      Social sharing image
   robots.txt
