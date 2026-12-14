@@ -59,7 +59,7 @@ export default function Hero() {
               fetchPriority="high"
             />
             <span className="portrait-corner" aria-hidden="true">
-              KENZIE / 26
+              KENZIE
             </span>
           </div>
           <figcaption>

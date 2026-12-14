@@ -29,7 +29,7 @@ try {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "RAYKENZIE",
     );
-    await expect(page.locator(".portrait-corner")).toHaveText("KENZIE / 26");
+    await expect(page.locator(".portrait-corner")).toHaveText("KENZIE");
     await expect(page.locator(".project-card")).toHaveCount(6);
     await expect(page.locator(".achievement-item")).toHaveCount(17);
     await expect(
