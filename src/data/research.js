@@ -88,10 +88,12 @@ export const documents = [
   pdf(
     "sofia-office",
     "SOFIA · Smart Office",
-    "Smart Office and Facility Intelligence Assistant. A school research paper on connected facility monitoring.",
+    "Smart Office and Facility Intelligence Assistant. A 2026 KTI prepared by Group 6 for the school PKK project.",
     "2026",
     20,
     487472,
+    "KTI",
+    "Contributing author · Group 6",
   ),
   pdf(
     "balap-sa",

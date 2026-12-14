@@ -1,7 +1,25 @@
+import { useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import AchievementItem from "./AchievementItem";
+import FilterBar from "./ui/FilterBar";
 import { achievements } from "../data/achievements";
+
+const filters = ["ALL", "Awards", "Finalist", "Participation & Training"];
+
 export default function Achievements() {
+  const [filter, setFilter] = useState("ALL");
+  const filtered = achievements.filter(
+    (achievement) => filter === "ALL" || achievement.category === filter,
+  );
+  const options = filters.map((value) => ({
+    value,
+    label: value === "ALL" ? "All" : value,
+    count: achievements.filter(
+      (achievement) => value === "ALL" || achievement.category === value,
+    ).length,
+  }));
+
   return (
     <section
       id="achievements"
@@ -16,37 +34,35 @@ export default function Achievements() {
           </SectionHeading>
           <p>
             Ideas tested beyond the classroom.
-            <br />A selection of competition milestones.
+            <br />Awards, finalists, participation and training.
           </p>
+        </div>
+        <div className="achievement-toolbar">
+          <FilterBar
+            options={options}
+            value={filter}
+            onChange={setFilter}
+            label="Filter achievements"
+          />
+          <span
+            className="eyebrow achievement-count"
+            role="status"
+            aria-live="polite"
+          >
+            {String(filtered.length).padStart(2, "0")} entries
+          </span>
         </div>
         <ol className="achievements-list">
-          {achievements.map((achievement, index) => (
-            <AchievementItem
-              key={achievement.title}
-              achievement={achievement}
-              index={index}
-            />
-          ))}
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filtered.map((achievement, index) => (
+              <AchievementItem
+                key={achievement.title}
+                achievement={achievement}
+                index={index}
+              />
+            ))}
+          </AnimatePresence>
         </ol>
-        <div className="learning-note">
-          <div>
-            <span className="eyebrow">Continuing to learn</span>
-            <h3>AI Ready ASEAN</h3>
-          </div>
-          <p>
-            ASEAN Foundation
-            <br />
-            July 2026
-          </p>
-          <a
-            className="text-link"
-            href="https://www.linkedin.com/in/raykenzie-nazaru-fathurrahmansyah-774548387"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View on LinkedIn ↗
-          </a>
-        </div>
       </div>
     </section>
   );

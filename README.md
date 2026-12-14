@@ -1,6 +1,6 @@
 # Raykenzie Portfolio 2026
 
-An editorial portfolio for Raykenzie Nazaru Fathurrahmansyah, built with React, Vite and Tailwind CSS. Includes fourteen R&D-driven GitHub projects, a clearly attributed WARU collaboration, an EduInsight AI / UNJ UI/UX spotlight, seven achievements and seventeen research resources: nine original PDFs plus eight dataset, model and firmware links.
+An editorial portfolio for Raykenzie Nazaru Fathurrahmansyah, built with React, Vite and Tailwind CSS. Includes fourteen R&D-driven GitHub projects, a clearly attributed WARU collaboration, an EduInsight AI / UNJ UI/UX spotlight, seventeen achievement and certificate entries, and seventeen research resources: nine original PDFs plus eight dataset, model and firmware links.
 
 ## Source of truth
 
@@ -57,7 +57,7 @@ The original `images/`, `files/`, `.md`, `Foto.jpeg` and UNJ proposal remain ava
 ## Editing content
 
 - Update `src/data/projects.js` for project descriptions, technology tags, screenshots and verified links. An absent image produces an explicitly labeled repository preview, including if an image fails to load.
-- Update `src/data/achievements.js` only with verified placements and years.
+- Update `src/data/achievements.js` only with owner-verified results, categories and dates.
 - Update `src/data/research.js` for document metadata and repository resources. Keep original PDF page counts and sizes accurate; distinguish synthetic data, model artifacts and header-only templates.
 - Update `src/data/profile.js` for portrait and contact details. Social icons include accessible labels and safe external-link attributes.
 - Add optimized WebP thumbnails to `public/images/projects/`; do not fabricate application screenshots.

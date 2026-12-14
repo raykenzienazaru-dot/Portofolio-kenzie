@@ -30,14 +30,37 @@ try {
       "RAYKENZIE",
     );
     await expect(page.locator(".project-card")).toHaveCount(6);
-    await expect(page.locator(".achievement-item")).toHaveCount(7);
+    await expect(page.locator(".achievement-item")).toHaveCount(17);
     await expect(
-      page.getByRole("heading", { name: "UI/UX Design Competition" }),
+      page.getByRole("heading", { name: /INACOMP 2.0 2026/ }),
     ).toBeVisible();
     await expect(page.locator(".achievements-list")).toContainText(
-      "INACOMP 2.0 · Universitas Negeri Jakarta",
+      "INACOMP 2.0 2026",
     );
-    await expect(page.locator(".achievements-list")).toContainText("Juara 3");
+    await expect(page.locator(".achievements-list")).toContainText(
+      "Juara Harapan 1",
+    );
+    await expect(page.locator(".achievements-list")).not.toContainText(
+      "AI Ready ASEAN",
+    );
+    const achievementFilters = {
+      All: 17,
+      Awards: 11,
+      Finalist: 1,
+      "Participation & Training": 5,
+    };
+    for (const [filter, count] of Object.entries(achievementFilters)) {
+      const button = page
+        .getByRole("group", { name: "Filter achievements" })
+        .getByRole("button", { name: filter, exact: true });
+      await button.click();
+      await expect(page.locator(".achievement-item")).toHaveCount(count);
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+    }
+    await page
+      .getByRole("group", { name: "Filter achievements" })
+      .getByRole("button", { name: "All", exact: true })
+      .click();
     await expect(page.locator(".rnd-throughline")).toContainText(
       "research and development",
     );
