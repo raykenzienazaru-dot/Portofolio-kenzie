@@ -59,7 +59,7 @@ export default function Hero() {
               fetchPriority="high"
             />
             <span className="portrait-corner" aria-hidden="true">
-              RZN / 26
+              KENZIE / 26
             </span>
           </div>
           <figcaption>
