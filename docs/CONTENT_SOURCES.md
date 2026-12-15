@@ -5,7 +5,7 @@ The owner's PDF PRD is the primary content/design specification. The root `.md` 
 ## Identity, achievements and portrait
 
 - Full name, school, SIJA program, location, interests, skills and contact accounts: PRD sections 3–5.
-- The current achievement and certificate list, categories and dates come from the owner's verified list supplied on 14 December 2026. This list supersedes the older PRD's partial placement data. The owner corrected JOINTS 2026 from finalist to Juara Harapan 1; it is categorized under awards. AI Ready ASEAN is excluded at the owner's request because its certificate category says "Parents".
+- The current achievement and certificate list, categories, dates and Drive evidence links come from the owner's verified list supplied on 14–15 December 2026. This list supersedes the older PRD's partial placement data. JOINTS 2026 is categorized as an award with the supplied placement "Juara Harapan". AI Ready ASEAN is excluded at the owner's request because its certificate category says "Parents".
 - GRENVIS technology summary: the owner's `.md` achievement brief.
 - Portrait: `Foto.jpeg`, explicitly selected by the owner during implementation. `public/images/raykenzie.webp` is an optimized copy; monochrome presentation is applied by CSS. No generated person or GitHub character avatar is used.
 - Instagram is `https://www.instagram.com/zienaru_/` per PRD, replacing the different handle in the old code.

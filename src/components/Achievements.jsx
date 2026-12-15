@@ -2,13 +2,20 @@ import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import AchievementItem from "./AchievementItem";
+import CertificatePreview from "./CertificatePreview";
 import FilterBar from "./ui/FilterBar";
 import { achievements } from "../data/achievements";
 
-const filters = ["ALL", "Awards", "Finalist", "Participation & Training"];
+const filters = [
+  "ALL",
+  "Awards",
+  "Finalist & Semifinalist",
+  "Participation & Training",
+];
 
 export default function Achievements() {
   const [filter, setFilter] = useState("ALL");
+  const [certificate, setCertificate] = useState(null);
   const filtered = achievements.filter(
     (achievement) => filter === "ALL" || achievement.category === filter,
   );
@@ -59,10 +66,17 @@ export default function Achievements() {
                 key={achievement.title}
                 achievement={achievement}
                 index={index}
+                onViewCertificate={setCertificate}
               />
             ))}
           </AnimatePresence>
         </ol>
+        {certificate && (
+          <CertificatePreview
+            achievement={certificate}
+            onClose={() => setCertificate(null)}
+          />
+        )}
       </div>
     </section>
   );

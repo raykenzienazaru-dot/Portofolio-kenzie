@@ -57,7 +57,7 @@ The original `images/`, `files/`, `.md`, `Foto.jpeg` and UNJ proposal remain ava
 ## Editing content
 
 - Update `src/data/projects.js` for project descriptions, technology tags, screenshots and verified links. An absent image produces an explicitly labeled repository preview, including if an image fails to load.
-- Update `src/data/achievements.js` only with owner-verified results, categories and dates.
+- Update `src/data/achievements.js` only with owner-verified results, categories, dates and certificate URLs. Certificate links open an in-page preview with a Google Drive fallback.
 - Update `src/data/research.js` for document metadata and repository resources. Keep original PDF page counts and sizes accurate; distinguish synthetic data, model artifacts and header-only templates.
 - Update `src/data/profile.js` for portrait and contact details. Social icons include accessible labels and safe external-link attributes.
 - Add optimized WebP thumbnails to `public/images/projects/`; do not fabricate application screenshots.

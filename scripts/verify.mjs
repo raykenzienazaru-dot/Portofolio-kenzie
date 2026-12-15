@@ -32,6 +32,7 @@ try {
     await expect(page.locator(".portrait-corner")).toHaveText("KENZIE");
     await expect(page.locator(".project-card")).toHaveCount(6);
     await expect(page.locator(".achievement-item")).toHaveCount(17);
+    await expect(page.locator(".achievement-certificate")).toHaveCount(17);
     await expect(
       page.getByRole("heading", { name: /INACOMP 2.0 2026/ }),
     ).toBeVisible();
@@ -39,7 +40,7 @@ try {
       "INACOMP 2.0 2026",
     );
     await expect(page.locator(".achievements-list")).toContainText(
-      "Juara Harapan 1",
+      "Juara Harapan",
     );
     await expect(page.locator(".achievements-list")).not.toContainText(
       "AI Ready ASEAN",
@@ -47,7 +48,7 @@ try {
     const achievementFilters = {
       All: 17,
       Awards: 11,
-      Finalist: 1,
+      "Finalist & Semifinalist": 1,
       "Participation & Training": 5,
     };
     for (const [filter, count] of Object.entries(achievementFilters)) {
@@ -62,6 +63,34 @@ try {
       .getByRole("group", { name: "Filter achievements" })
       .getByRole("button", { name: "All", exact: true })
       .click();
+    const certificateButton = page
+      .getByRole("button", { name: "Lihat Sertifikat" })
+      .first();
+    await certificateButton.click();
+    const certificateDialog = page.getByRole("dialog", {
+      name: "NUSAVASI 2026 — Inovasi Negeri (ICCF 2026)",
+    });
+    await expect(certificateDialog).toBeVisible();
+    await expect(certificateDialog.locator("iframe")).toHaveAttribute(
+      "src",
+      "https://drive.google.com/file/d/1ub9G_10pNmT1oVXZ1bjLG2owDhMX5MdF/preview",
+    );
+    const driveLink = certificateDialog.getByRole("link", {
+      name: "Buka sertifikat NUSAVASI 2026 — Inovasi Negeri (ICCF 2026) di Google Drive (tab baru)",
+    });
+    await expect(driveLink).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/1ub9G_10pNmT1oVXZ1bjLG2owDhMX5MdF/view?usp=drivesdk",
+    );
+    await expect(driveLink).toHaveAttribute("target", "_blank");
+    await expect(driveLink).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(driveLink).toHaveAttribute(
+      "aria-label",
+      "Buka sertifikat NUSAVASI 2026 — Inovasi Negeri (ICCF 2026) di Google Drive (tab baru)",
+    );
+    await page.keyboard.press("Escape");
+    await expect(certificateDialog).toHaveCount(0);
+    await expect(certificateButton).toBeFocused();
     await expect(page.locator(".rnd-throughline")).toContainText(
       "research and development",
     );

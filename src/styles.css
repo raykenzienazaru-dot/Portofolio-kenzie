@@ -578,6 +578,34 @@ svg {
   margin: 18px 0 0;
   color: var(--color-bone);
 }
+.achievement-certificate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  margin-top: 16px;
+  padding: 0 12px;
+  border: 1px solid var(--color-olive);
+  background: transparent;
+  color: var(--color-floral);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+.achievement-certificate:hover {
+  border-color: var(--color-bone);
+  background: var(--color-bone);
+  color: var(--color-smoky);
+}
+.achievement-certificate:focus-visible {
+  outline: 2px solid var(--color-floral);
+  outline-offset: 3px;
+}
 .achievement-year {
   display: flex;
   flex-direction: column;
@@ -600,6 +628,18 @@ svg {
 }
 .achievement-featured .achievement-placement {
   font-size: 43px;
+}
+.achievement-featured .achievement-certificate {
+  border-color: var(--color-olive);
+  color: var(--color-smoky);
+}
+.achievement-featured .achievement-certificate:hover {
+  border-color: var(--color-olive);
+  background: var(--color-olive);
+  color: var(--color-floral);
+}
+.achievement-featured .achievement-certificate:focus-visible {
+  outline-color: var(--color-smoky);
 }
 .project-toolbar {
   border-top: 1px solid var(--color-bone);

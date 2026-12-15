@@ -1,7 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { m, useReducedMotion } from "framer-motion";
 
-export default function AchievementItem({ achievement, index }) {
+export default function AchievementItem({
+  achievement,
+  index,
+  onViewCertificate,
+}) {
   const reducedMotion = useReducedMotion();
   return (
     <m.li
@@ -21,6 +25,16 @@ export default function AchievementItem({ achievement, index }) {
         <p className="achievement-organizer">{achievement.organizer}</p>
         {achievement.description && (
           <p className="achievement-description">{achievement.description}</p>
+        )}
+        {achievement.certificateUrl && (
+          <button
+            className="achievement-certificate"
+            type="button"
+            onClick={() => onViewCertificate(achievement)}
+          >
+            <FileText size={15} aria-hidden="true" />
+            Lihat Sertifikat
+          </button>
         )}
       </div>
       <div className="achievement-year">
