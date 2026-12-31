@@ -1,8 +1,18 @@
+import { useState } from "react";
 import { ArrowDown, ArrowUpRight, ArrowRight } from "lucide-react";
 import { profile } from "../data/profile";
+import DocumentPreview from "./DocumentPreview";
 import SocialLinks from "./SocialLinks";
 
+const fullCv = {
+  kind: "CV",
+  pages: 5,
+  title: "Raykenzie Nazaru Fathurrahmansyah — Full CV",
+  file: "/documents/cv-raykenzie-nazaru-fathurrahmansyah.pdf",
+};
+
 export default function Hero() {
+  const [showCv, setShowCv] = useState(false);
   return (
     <section id="home" className="hero container" aria-labelledby="hero-title">
       <div className="hero-topline eyebrow">
@@ -48,6 +58,13 @@ export default function Hero() {
           <a className="hero-archive-link" href="#research">
             Explore KTI, proposals & datasets <ArrowUpRight size={15} />
           </a>
+          <button
+            className="hero-archive-link hero-cv-link"
+            type="button"
+            onClick={() => setShowCv(true)}
+          >
+            View full CV <ArrowUpRight size={15} />
+          </button>
         </div>
         <figure className="hero-portrait">
           <div className="portrait-frame">
@@ -78,6 +95,9 @@ export default function Hero() {
           Curiosity. Research. Working prototypes.
         </span>
       </div>
+      {showCv && (
+        <DocumentPreview document={fullCv} onClose={() => setShowCv(false)} />
+      )}
     </section>
   );
 }

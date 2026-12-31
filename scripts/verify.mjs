@@ -30,6 +30,27 @@ try {
       "RAYKENZIE",
     );
     await expect(page.locator(".portrait-corner")).toHaveText("KENZIE");
+    const cvButton = page.getByRole("button", { name: "View full CV" });
+    await cvButton.click();
+    const cvDialog = page.getByRole("dialog", {
+      name: "Raykenzie Nazaru Fathurrahmansyah — Full CV",
+    });
+    await expect(cvDialog).toBeVisible();
+    await expect(cvDialog.locator("iframe")).toHaveAttribute(
+      "src",
+      "/documents/cv-raykenzie-nazaru-fathurrahmansyah.pdf#view=FitH",
+    );
+    await expect(
+      cvDialog.getByRole("link", { name: "Download PDF" }),
+    ).toHaveAttribute("download", "");
+    const cvOpenLink = cvDialog.getByRole("link", {
+      name: "Open PDF in a new tab",
+    });
+    await expect(cvOpenLink).toHaveAttribute("target", "_blank");
+    await expect(cvOpenLink).toHaveAttribute("rel", "noopener noreferrer");
+    await page.keyboard.press("Escape");
+    await expect(cvDialog).toHaveCount(0);
+    await expect(cvButton).toBeFocused();
     await expect(page.locator(".project-card")).toHaveCount(6);
     await expect(page.locator(".achievement-item")).toHaveCount(17);
     await expect(page.locator(".achievement-certificate")).toHaveCount(17);
@@ -263,6 +284,14 @@ try {
         expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
         expect(bytes.length).toBe(document.bytes);
       }
+      const cvResponse = await page.request.get(
+        `${url}/documents/cv-raykenzie-nazaru-fathurrahmansyah.pdf`,
+      );
+      expect(cvResponse.status()).toBe(200);
+      expect(cvResponse.headers()["content-type"]).toContain("application/pdf");
+      const cvBytes = await cvResponse.body();
+      expect(cvBytes.subarray(0, 5).toString()).toBe("%PDF-");
+      expect(cvBytes.length).toBe(2838327);
     }
     await archive.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `.work/verification/research-${width}.png` });
