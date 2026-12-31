@@ -10,9 +10,15 @@ const fullCv = {
   title: "Raykenzie Nazaru Fathurrahmansyah — Full CV",
   file: "/documents/cv-raykenzie-nazaru-fathurrahmansyah.pdf",
 };
+const shortCv = {
+  kind: "CV",
+  pages: 2,
+  title: "Raykenzie Nazaru Fathurrahmansyah — Short CV",
+  file: "/documents/cv-raykenzie-nazaru-fathurrahmansyah-short.pdf",
+};
 
 export default function Hero() {
-  const [showCv, setShowCv] = useState(false);
+  const [cvDocument, setCvDocument] = useState(null);
   return (
     <section id="home" className="hero container" aria-labelledby="hero-title">
       <div className="hero-topline eyebrow">
@@ -61,9 +67,16 @@ export default function Hero() {
           <button
             className="hero-archive-link hero-cv-link"
             type="button"
-            onClick={() => setShowCv(true)}
+            onClick={() => setCvDocument(fullCv)}
           >
             View full CV <ArrowUpRight size={15} />
+          </button>
+          <button
+            className="hero-archive-link hero-cv-link"
+            type="button"
+            onClick={() => setCvDocument(shortCv)}
+          >
+            View short CV <ArrowUpRight size={15} />
           </button>
         </div>
         <figure className="hero-portrait">
@@ -95,8 +108,11 @@ export default function Hero() {
           Curiosity. Research. Working prototypes.
         </span>
       </div>
-      {showCv && (
-        <DocumentPreview document={fullCv} onClose={() => setShowCv(false)} />
+      {cvDocument && (
+        <DocumentPreview
+          document={cvDocument}
+          onClose={() => setCvDocument(null)}
+        />
       )}
     </section>
   );

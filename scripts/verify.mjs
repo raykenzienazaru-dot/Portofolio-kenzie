@@ -51,6 +51,18 @@ try {
     await page.keyboard.press("Escape");
     await expect(cvDialog).toHaveCount(0);
     await expect(cvButton).toBeFocused();
+    const shortCvButton = page.getByRole("button", { name: "View short CV" });
+    await shortCvButton.click();
+    const shortCvDialog = page.getByRole("dialog", {
+      name: "Raykenzie Nazaru Fathurrahmansyah — Short CV",
+    });
+    await expect(shortCvDialog.locator("iframe")).toHaveAttribute(
+      "src",
+      "/documents/cv-raykenzie-nazaru-fathurrahmansyah-short.pdf#view=FitH",
+    );
+    await page.keyboard.press("Escape");
+    await expect(shortCvDialog).toHaveCount(0);
+    await expect(shortCvButton).toBeFocused();
     await expect(page.locator(".project-card")).toHaveCount(6);
     await expect(page.locator(".achievement-item")).toHaveCount(17);
     await expect(page.locator(".achievement-certificate")).toHaveCount(17);
@@ -292,6 +304,16 @@ try {
       const cvBytes = await cvResponse.body();
       expect(cvBytes.subarray(0, 5).toString()).toBe("%PDF-");
       expect(cvBytes.length).toBe(2838327);
+      const shortCvResponse = await page.request.get(
+        `${url}/documents/cv-raykenzie-nazaru-fathurrahmansyah-short.pdf`,
+      );
+      expect(shortCvResponse.status()).toBe(200);
+      expect(shortCvResponse.headers()["content-type"]).toContain(
+        "application/pdf",
+      );
+      const shortCvBytes = await shortCvResponse.body();
+      expect(shortCvBytes.subarray(0, 5).toString()).toBe("%PDF-");
+      expect(shortCvBytes.length).toBe(1161035);
     }
     await archive.scrollIntoViewIfNeeded();
     await page.screenshot({ path: `.work/verification/research-${width}.png` });

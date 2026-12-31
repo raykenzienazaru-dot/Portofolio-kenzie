@@ -1,6 +1,6 @@
 # Raykenzie Portfolio 2026
 
-An editorial portfolio for Raykenzie Nazaru Fathurrahmansyah, built with React, Vite and Tailwind CSS. Includes fourteen R&D-driven GitHub projects, a clearly attributed WARU collaboration, an EduInsight AI / UNJ UI/UX spotlight, seventeen achievement and certificate entries, twenty-five research resources, and a full five-page CV with in-page preview and download.
+An editorial portfolio for Raykenzie Nazaru Fathurrahmansyah, built with React, Vite and Tailwind CSS. Includes fourteen R&D-driven GitHub projects, a clearly attributed WARU collaboration, an EduInsight AI / UNJ UI/UX spotlight, seventeen achievement and certificate entries, twenty-five research resources, and full and short CV PDFs with in-page preview and download.
 
 ## Source of truth
 
@@ -41,7 +41,7 @@ src/
   research.css      Research archive, document viewer and refined interactions
 public/
   images/           Optimized portrait and real project screenshots
-  documents/        Seventeen research PDFs and the full CV PDF
+  documents/        Seventeen research PDFs and two CV PDFs
   favicon.svg       RZN favicon
   og-image.png      Social sharing image
   robots.txt
@@ -73,7 +73,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The test visits desktop, tablet and mobile sizes (1440, 1024, 768, 390 and 320 pixels), navigates all sections, checks mobile keyboard controls, exercises project/archive and achievement filters, searches the research archive, opens and closes the research and CV PDF viewers with focus restoration, verifies all seventeen research PDFs and the CV response, checks image loading and external-link attributes, validates Person schema and runs axe WCAG A/AA checks. Screenshots and results are saved to the ignored `.work/verification/` directory.
+The test visits desktop, tablet and mobile sizes (1440, 1024, 768, 390 and 320 pixels), navigates all sections, checks mobile keyboard controls, exercises project/archive and achievement filters, searches the research archive, opens and closes the research and both CV PDF viewers with focus restoration, verifies all seventeen research PDFs and both CV responses, checks image loading and external-link attributes, validates Person schema and runs axe WCAG A/AA checks. Screenshots and results are saved to the ignored `.work/verification/` directory.
 
 Override `TEST_URL` to test a production preview or public host and `TEST_WIDTHS` with comma-separated widths for focused verification. See [acceptance status](docs/ACCEPTANCE.md) for the recorded local and hosted results.
 
